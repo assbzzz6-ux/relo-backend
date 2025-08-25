@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relo - حول أي فيديو إلى Reels</title>
+</head>
+<body>
+  <h1>Relo 🎬</h1>
+  <p>منصة تحويل الفيديوهات إلى Reels احترافية</p>
+
+  <input type="text" id="videoUrl" placeholder="ضع رابط الفيديو هنا" />
+  <button onclick="sendVideo()">معالجة</button>
+
+  <div id="result"></div>
+
+  <script>
+    // ✅ رابط الباك إند الحقيقي
+    const BACKEND_URL = "https://relo-backend.onrender.com";
+
+    async function sendVideo() {
+      const url = document.getElementById("videoUrl").value;
+      if (!url) {
+        alert("من فضلك أدخل رابط الفيديو");
+        return;
+      }
+
+      document.getElementById("result").innerText = "⏳ جاري المعالجة...";
+
+      try {
+        const response = await fetch(BACKEND_URL + "/process", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: url })
+        });
+
+        const data = await response.json();
+        document.getElementById("result").innerText =
+          "✅ تم إنشاء Reels:\n" + JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("result").innerText =
+          "❌ حصل خطأ: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
